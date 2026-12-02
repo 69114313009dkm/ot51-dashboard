@@ -49,13 +49,34 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .wrap{max-width:1480px;margin:0 auto;padding:0 20px}
 
 /* ---------- top bar ---------- */
-.topbar{position:sticky;top:0;z-index:30;background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
-.title h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.1px}
-.title p{margin:2px 0 0;font-size:12.5px;opacity:.75}
+.topbar{position:sticky;top:0;z-index:30;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(600px 160px at 12% -40%, rgba(255,255,255,.28), transparent 70%),
+    radial-gradient(420px 140px at 88% 140%, rgba(255,214,102,.35), transparent 70%),
+    linear-gradient(110deg,#1e3a8a 0%,#4f46e5 28%,#7c3aed 52%,#c026d3 76%,#f97316 100%);
+  background-size:100% 100%,100% 100%,200% 100%;
+  animation:tbShift 18s ease-in-out infinite alternate;
+  box-shadow:0 4px 20px rgba(79,70,229,.35)}
+:root[data-theme="dark"] .topbar{filter:saturate(.85) brightness(.82)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .topbar{filter:saturate(.85) brightness(.82)} }
+@keyframes tbShift{from{background-position:0 0,0 0,0% 0}to{background-position:0 0,0 0,100% 0}}
+@media (prefers-reduced-motion: reduce){ .topbar{animation:none} }
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;position:relative}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a3e635);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.35)}
+.title h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.title h1 .hl{background:linear-gradient(90deg,#fde68a,#fca5a5,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{margin:3px 0 0;font-size:12.5px;opacity:.92;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.upd{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:default}
+.upd .live{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:livePulse 2s infinite}
+.upd.stale .live{background:#fbbf24;animation:none}
+.upd.err .live{background:#f87171;animation:none}
+.upd.changed{background:#fde047;color:#3b2f00;border-color:#fde047;cursor:pointer}
+.upd .ago{opacity:.8;font-weight:500}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .spacer{flex:1}
-.status{display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,255,255,.08);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.status{display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(15,23,42,.28);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.status .st-time{display:inline-flex;align-items:center;gap:5px;padding-left:8px;margin-left:2px;border-left:1px solid rgba(255,255,255,.3);color:#fde68a;font-weight:600}
+.status .st-time:empty{display:none}
 .dot{width:8px;height:8px;border-radius:50%;background:#9aa4b2}
 .dot.ok{background:#3ddc6f;box-shadow:0 0 0 3px rgba(61,220,111,.2)}
 .dot.warn{background:#fbb315}
@@ -75,10 +96,22 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .loadbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#f4a261;transition:width .25s}
 
 /* ---------- filters ---------- */
-.filters{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:20}
+.filters{background:linear-gradient(180deg,color-mix(in srgb,#6366f1 6%,var(--surface)),var(--surface));border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:20;box-shadow:0 6px 18px -10px rgba(79,70,229,.35)}
+.filters::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#4f46e5,#7c3aed,#c026d3,#f97316,#14b8a6)}
 .filters .wrap{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.fgroup{display:flex;flex-direction:column;gap:5px;min-width:0}
-.fgroup label{font-size:11.5px;color:var(--ink-2);font-weight:600;letter-spacing:.2px}
+.fgroup{display:flex;flex-direction:column;gap:5px;min-width:0;--c:#4f46e5}
+.fgroup:nth-child(1){--c:#4f46e5} .fgroup:nth-child(2){--c:#7c3aed} .fgroup:nth-child(3){--c:#e11d48}
+.fgroup:nth-child(4){--c:#059669} .fgroup:nth-child(5){--c:#db2777} .fgroup:nth-child(6){--c:#ea580c}
+.fgroup label{font-size:11.5px;color:var(--c);font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.fgroup label::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.fgroup select.ctl{border-color:color-mix(in srgb,var(--c) 30%,var(--line));background-color:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.fgroup select.ctl:hover{border-color:var(--c)}
+.fgroup select.ctl:focus{outline-color:var(--c)}
+.fgroup .seg{border-color:color-mix(in srgb,var(--c) 25%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface))}
+.fgroup .seg button:hover{color:var(--c)}
+.fgroup .seg button.on{background:var(--c);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--c) 45%,transparent)}
+#btnReset{border-color:color-mix(in srgb,#e11d48 35%,var(--line));color:#e11d48;background:color-mix(in srgb,#e11d48 6%,var(--surface))}
+#btnReset:hover{background:#e11d48;color:#fff;border-color:#e11d48}
 select.ctl{appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a919c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);border-radius:10px;padding:8px 32px 8px 12px;min-width:150px;max-width:100%;cursor:pointer}
 select.ctl:focus,input.ctl:focus{outline:2px solid var(--accent);outline-offset:1px}
 .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -193,14 +226,15 @@ footer.foot{color:var(--ink-3);font-size:12px;text-align:center;padding:10px 0 3
 <div class="topbar">
   <div class="wrap">
     <div class="logo" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
     </div>
     <div class="title">
-      <h1>Dashboard คุณภาพการดูแลผู้ป่วย</h1>
-      <p>ข้อมูลผู้ป่วยจำลอง 51 เรื่อง · เชื่อมต่อ Google Sheets</p>
+      <h1>Dashboard <span class="hl">คุณภาพการดูแลผู้ป่วย</span></h1>
+      <p><span>ข้อมูลผู้ป่วยจำลอง 51 เรื่อง · เชื่อมต่อ Google Sheets</span>
+        <span class="upd stale" id="updChip" title="เวลาที่ไฟล์ Google Sheets ถูกแก้ไขล่าสุด (ตรวจสอบอัตโนมัติทุก 30 วินาที)"><span class="live"></span><span id="updText">อัปเดตไฟล์ GS: กำลังตรวจสอบ…</span><span class="ago" id="updAgo"></span></span></p>
     </div>
     <div class="spacer"></div>
-    <div class="status" id="status" title=""><span class="dot" id="statusDot"></span><span id="statusText">กำลังตรวจสอบการเชื่อมต่อ…</span></div>
+    <div class="status" id="status" title=""><span class="dot" id="statusDot"></span><span id="statusText">กำลังตรวจสอบการเชื่อมต่อ…</span><span class="st-time" id="statusTime"></span></div>
     <div class="tb-actions">
       <button class="btn ghost-w icon" id="btnRefresh" title="โหลดข้อมูลใหม่" aria-label="โหลดข้อมูลใหม่">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
@@ -455,6 +489,7 @@ async function loadAll(){
     const n = [...S.topics.values()].reduce((s,t)=>s+t.rows.length,0);
     setStatus('ok', `Google Sheets · ${S.topics.size} เรื่อง · ${fmtN(n)} ราย`, 'อัปเดตล่าสุด: '+(meta.lastUpdate||'-'));
     $('footInfo').textContent = 'อัปเดตข้อมูลล่าสุด: ' + (meta.lastUpdate || '-');
+    if (!UPD.iso && meta.lastUpdate){ const d = new Date(String(meta.lastUpdate).replace(' ','T')); $('statusTime').textContent = '🕒 อัปเดต ' + (isNaN(d) ? meta.lastUpdate : fmtThai(d)); }
     renderAll();
   } catch(e){
     setLoad(0); setStatus('err','เชื่อมต่อไม่สำเร็จ', String(e.message||e));
@@ -962,10 +997,59 @@ try { const t = localStorage.getItem('ot51_theme'); if (t) document.documentElem
 /* ---------------- init ---------------- */
 Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 Chart.defaults.font.size = 12;
+/* ---------------- live: เวลาอัปเดตไฟล์ Google Sheets ---------------- */
+const UPD = { iso:'', loadedIso:'', timer:null, tick:null, POLL_MS:30000 };
+const TH_MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function fmtThai(d){ return `${d.getDate()} ${TH_MON[d.getMonth()]} ${d.getFullYear()+543} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())} น.`; }
+function agoText(d){
+  const s = Math.max(0, Math.round((Date.now() - d.getTime())/1000));
+  if (s < 60) return `${s} วินาทีที่แล้ว`;
+  if (s < 3600) return `${Math.floor(s/60)} นาทีที่แล้ว`;
+  if (s < 86400) return `${Math.floor(s/3600)} ชม. ${Math.floor(s%3600/60)} นาทีที่แล้ว`;
+  return `${Math.floor(s/86400)} วันที่แล้ว`;
+}
+function renderUpd(){
+  if (!UPD.iso) return;
+  $('updAgo').textContent = '· ' + agoText(new Date(UPD.iso));
+}
+async function pollUpdate(){
+  const chip = $('updChip');
+  if (!S.gasUrl){ chip.className='upd err'; $('updText').textContent='อัปเดตไฟล์ GS: ยังไม่ได้เชื่อมต่อ'; $('updAgo').textContent=''; return; }
+  try {
+    const r = await apiGet({action:'lastUpdate', _:Date.now()});
+    if (!r.ok) throw new Error(r.error || 'error');
+    if (!r.fileUpdatedIso){ chip.className='upd stale'; $('updText').textContent='อัปเดตไฟล์ GS: ยังไม่มีไฟล์'; $('updAgo').textContent=''; return; }
+    UPD.iso = r.fileUpdatedIso;
+    if (!UPD.loadedIso) UPD.loadedIso = UPD.iso;
+    const changed = UPD.iso !== UPD.loadedIso;
+    chip.className = 'upd' + (changed ? ' changed' : '');
+    $('updText').textContent = (changed ? '● มีข้อมูลใหม่ (คลิกเพื่อโหลด) · ' : 'อัปเดตไฟล์ GS: ') + fmtThai(new Date(UPD.iso));
+    $('statusTime').textContent = '🕒 อัปเดต ' + fmtThai(new Date(UPD.iso));
+    chip.title = `ไฟล์ Google Sheets แก้ไขล่าสุด: ${r.fileUpdated}` + (r.lastImport ? `\nนำเข้าผ่าน Dashboard ล่าสุด: ${r.lastImport}` : '') + '\nตรวจสอบอัตโนมัติทุก 30 วินาที';
+    renderUpd();
+  } catch(e){
+    chip.className = 'upd err'; chip.title = 'ตรวจสอบเวลาอัปเดตไม่สำเร็จ: ' + (e.message||e) +
+      '\n(ต้อง Deploy Code.gs เวอร์ชันใหม่ที่มี action=lastUpdate)';
+    if (!UPD.iso) $('updText').textContent = 'อัปเดตไฟล์ GS: ตรวจสอบไม่ได้';
+  }
+}
+function startUpdWatch(){
+  clearInterval(UPD.timer); clearInterval(UPD.tick);
+  pollUpdate();
+  UPD.timer = setInterval(() => { if (!document.hidden) pollUpdate(); }, UPD.POLL_MS);
+  UPD.tick = setInterval(renderUpd, 1000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollUpdate(); });
+$('updChip').onclick = () => { if ($('updChip').classList.contains('changed')) init(); };
+
 async function init(){
+  UPD.loadedIso = '';
+  startUpdWatch();
   if (!S.gasUrl){ setStatus('warn','ยังไม่ได้ตั้งค่าการเชื่อมต่อ'); showEmpty(true); setAdmin(false); return; }
   checkSession();
   await loadAll();
+  UPD.loadedIso = UPD.iso || '';
+  pollUpdate();
 }
 window.OT51 = { S, parseWorkbook, renderAll, aggregate };   // สำหรับทดสอบ/ขยายต่อ
 if (typeof Chart === 'undefined' || typeof XLSX === 'undefined'){
