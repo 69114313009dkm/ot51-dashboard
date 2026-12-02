@@ -1040,7 +1040,11 @@ function startUpdWatch(){
   UPD.tick = setInterval(renderUpd, 1000);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollUpdate(); });
-$('updChip').onclick = () => { if ($('updChip').classList.contains('changed')) init(); };
+$('updChip').onclick = () => {
+  const c = $('updChip');
+  if (c.classList.contains('changed')) init();
+  else if (c.classList.contains('err')) alert(c.title); // มือถือไม่มี tooltip → แสดงสาเหตุเมื่อแตะ
+};
 
 async function init(){
   UPD.loadedIso = '';
