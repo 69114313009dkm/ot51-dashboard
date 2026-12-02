@@ -401,7 +401,7 @@ footer.foot{color:var(--ink-3);font-size:12px;text-align:center;padding:10px 0 3
 /* =====================================================================
    ตั้งค่า: วาง URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ที่นี่
    ===================================================================== */
-const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyypAJSfga_ogc1KoBYBbfjP7Qh55EY7HSTMQqn7Nwple89P5KqmqIsAM4r7WrmdBoWcA/exec';
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwE2066_Qr3Kc-UlSk48K934MXOgr_VDMcmRsV7e89IXPcvimETL4D15HOQ9ywiUJKe/exec';
 
 /* ---------------- constants ---------------- */
 const MAPS = {
@@ -428,7 +428,7 @@ const S = {
   rankMetric: 'comp', sortKey: 'id', sortDir: 1,
   files: [], importing: false, overall: null
 };
-try { S.gasUrl = localStorage.getItem('ot51_gas_url') || DEFAULT_GAS_URL; } catch(e){ S.gasUrl = DEFAULT_GAS_URL; }
+try { S.gasUrl = localStorage.getItem('ot51_gas_url') || DEFAULT_GAS_URL; if (S.gasUrl.indexOf('AKfycbyypAJSfga_ogc1KoBYBbfjP7Qh55EY7HSTMQqn7Nwple89P5KqmqIsAM4r7WrmdBoWcA') >= 0){ S.gasUrl = DEFAULT_GAS_URL; localStorage.setItem('ot51_gas_url', S.gasUrl); } } catch(e){ S.gasUrl = DEFAULT_GAS_URL; } // URL เก่า (โค้ดเก่า) → ย้ายไป URL ใหม่อัตโนมัติ
 
 /* ---------------- helpers ---------------- */
 const $ = id => document.getElementById(id);
@@ -489,7 +489,8 @@ async function loadAll(){
     const n = [...S.topics.values()].reduce((s,t)=>s+t.rows.length,0);
     setStatus('ok', `Google Sheets · ${S.topics.size} เรื่อง · ${fmtN(n)} ราย`, 'อัปเดตล่าสุด: '+(meta.lastUpdate||'-'));
     $('footInfo').textContent = 'อัปเดตข้อมูลล่าสุด: ' + (meta.lastUpdate || '-');
-    if (!UPD.iso && meta.lastUpdate){ const d = new Date(String(meta.lastUpdate).replace(' ','T')); $('statusTime').textContent = '🕒 อัปเดต ' + (isNaN(d) ? meta.lastUpdate : fmtThai(d)); }
+    if (!UPD.iso && meta.lastUpdate){ const d = new Date(String(meta.lastUpdate).replace(' ','T')); UPD.metaText = isNaN(d) ? meta.lastUpdate : fmtThai(d); $('statusTime').textContent = '🕒 อัปเดต ' + UPD.metaText;
+      if ($('updChip').classList.contains('err')) $('updText').textContent = 'นำเข้าล่าสุด: ' + UPD.metaText; }
     renderAll();
   } catch(e){
     setLoad(0); setStatus('err','เชื่อมต่อไม่สำเร็จ', String(e.message||e));
@@ -1030,7 +1031,7 @@ async function pollUpdate(){
   } catch(e){
     chip.className = 'upd err'; chip.title = 'ตรวจสอบเวลาอัปเดตไม่สำเร็จ: ' + (e.message||e) +
       '\n(ต้อง Deploy Code.gs เวอร์ชันใหม่ที่มี action=lastUpdate)';
-    if (!UPD.iso) $('updText').textContent = 'อัปเดตไฟล์ GS: ตรวจสอบไม่ได้';
+    if (!UPD.iso) $('updText').textContent = UPD.metaText ? 'นำเข้าล่าสุด: ' + UPD.metaText : 'อัปเดตไฟล์ GS: ตรวจสอบไม่ได้';
   }
 }
 function startUpdWatch(){
